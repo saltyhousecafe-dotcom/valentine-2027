@@ -805,11 +805,13 @@
       <p class="app-subtitle">点線の「ぴったりライン」でストップ！</p>
 
       <div class="stage-box">
-        <svg id="s2-svg" class="stage-svg" viewBox="0 0 320 240" aria-label="ハート型のチョコ流し込み">
+        <svg id="s2-svg" class="stage-svg" viewBox="0 0 320 240" aria-label="あさるさんの顔型のチョコ流し込み">
           <defs>
-            <!-- ハート型クリップパス -->
+            <!-- あさるさんの顔型クリップパス -->
             <clipPath id="heart-mold-clip">
-              <path d="M160 206 C100 172 78 134 78 104 C78 80 96 66 118 66 C136 66 150 76 160 90 C170 76 184 66 202 66 C224 66 242 80 242 104 C242 134 220 172 160 206 Z"/>
+              <circle cx="84" cy="118" r="25"/>
+              <circle cx="236" cy="118" r="25"/>
+              <ellipse cx="160" cy="132" rx="77" ry="67"/>
             </clipPath>
           </defs>
           <!-- テーブル -->
@@ -818,18 +820,31 @@
           <path d="M138 0 L182 0 L172 34 L148 34 Z" fill="#d3dde5" stroke="#4a2511" stroke-width="2.5"/>
           <!-- 注がれるチョコの筋（注ぎ中のみ表示） -->
           <rect id="s2-stream" x="155" y="34" width="10" height="168" rx="5" fill="#5e2f16" opacity="0"/>
-          <!-- ハート型本体（外側） -->
-          <path d="M160 214 C94 178 70 136 70 104 C70 74 92 58 118 58 C136 58 150 68 160 80 C170 68 184 58 202 58 C228 58 250 74 250 104 C250 136 226 178 160 214 Z" fill="#ffb8cc" stroke="#4a2511" stroke-width="3"/>
-          <!-- ハート型内側（空洞） -->
-          <path d="M160 206 C100 172 78 134 78 104 C78 80 96 66 118 66 C136 66 150 76 160 90 C170 76 184 66 202 66 C224 66 242 80 242 104 C242 134 220 172 160 206 Z" fill="#fff3f7"/>
+          <!-- あさるさんの顔型本体（外側） -->
+          <circle cx="84" cy="118" r="32" fill="#ffb8cc" stroke="#4a2511" stroke-width="3"/>
+          <circle cx="236" cy="118" r="32" fill="#ffb8cc" stroke="#4a2511" stroke-width="3"/>
+          <ellipse cx="160" cy="132" rx="85" ry="74" fill="#ffb8cc" stroke="#4a2511" stroke-width="3"/>
+          <!-- あさるさんの顔型内側（空洞） -->
+          <circle cx="84" cy="118" r="25" fill="#fff3f7"/>
+          <circle cx="236" cy="118" r="25" fill="#fff3f7"/>
+          <ellipse cx="160" cy="132" rx="77" ry="67" fill="#fff3f7"/>
           <!-- 溜まっていくチョコ（クリップ適用） -->
           <g clip-path="url(#heart-mold-clip)">
-            <rect id="s2-fill-rect" x="70" y="210" width="180" height="160" fill="#5e2f16"/>
-            <ellipse id="s2-fill-top" cx="160" cy="210" rx="90" ry="7" fill="#7b3f1d"/>
+            <rect id="s2-fill-rect" x="52" y="202" width="216" height="150" fill="#5e2f16"/>
+            <ellipse id="s2-fill-top" cx="160" cy="202" rx="108" ry="7" fill="#7b3f1d"/>
           </g>
+          <!-- あさるさんの顔（目・口・ほっぺ） -->
+          <circle cx="84" cy="118" r="12" fill="#f3ddba"/>
+          <circle cx="236" cy="118" r="12" fill="#f3ddba"/>
+          <ellipse cx="160" cy="141" rx="52" ry="42" fill="#f3ddba" opacity="0.92"/>
+          <line x1="127" y1="133" x2="146" y2="133" stroke="#4a2511" stroke-width="4.5" stroke-linecap="round"/>
+          <line x1="174" y1="133" x2="193" y2="133" stroke="#4a2511" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M147 152 Q153.5 161 160 152 Q166.5 161 173 152" fill="none" stroke="#4a2511" stroke-width="4" stroke-linecap="round"/>
+          <ellipse cx="116" cy="151" rx="10" ry="6" fill="#ffb8cc"/>
+          <ellipse cx="204" cy="151" rx="10" ry="6" fill="#ffb8cc"/>
           <!-- ぴったりライン（72%〜92%帯：y=77〜105あたり） -->
-          <rect x="74" y="77" width="172" height="28" fill="rgba(78, 205, 196, 0.22)" stroke="#2b9365" stroke-width="2" stroke-dasharray="6 4"/>
-          <text x="254" y="95" font-size="11" font-weight="800" fill="#2b9365">ぴったり</text>
+          <rect x="66" y="75" width="188" height="27" fill="rgba(78, 205, 196, 0.22)" stroke="#2b9365" stroke-width="2" stroke-dasharray="6 4"/>
+          <text x="258" y="93" font-size="11" font-weight="800" fill="#2b9365">ぴったり</text>
           <!-- あふれエフェクト（失敗時に表示） -->
           <g id="s2-overflow" opacity="0">
             <path d="M84 90 Q66 112 72 148 Q75 162 84 156 Q90 144 86 116 Z" fill="#5e2f16"/>
@@ -871,9 +886,19 @@
           <rect x="0" y="188" width="320" height="52" fill="#f7e2d4"/>
           <!-- お皿 -->
           <ellipse cx="160" cy="186" rx="112" ry="26" fill="#ffffff" stroke="#e8c8d4" stroke-width="3"/>
-          <!-- ハートチョコ本体 -->
-          <path d="M160 202 C106 172 88 138 88 112 C88 92 104 78 124 78 C140 78 152 88 160 100 C168 88 180 78 196 78 C216 78 232 92 232 112 C232 138 214 172 160 202 Z" fill="#5e2f16" stroke="#4a2511" stroke-width="3"/>
-          <path d="M110 102 Q118 90 132 92" stroke="#9e5a36" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.6"/>
+          <!-- あさるさんチョコ本体 -->
+          <circle cx="89" cy="120" r="24" fill="#5e2f16" stroke="#4a2511" stroke-width="3"/>
+          <circle cx="231" cy="120" r="24" fill="#5e2f16" stroke="#4a2511" stroke-width="3"/>
+          <ellipse cx="160" cy="132" rx="72" ry="62" fill="#5e2f16" stroke="#4a2511" stroke-width="3"/>
+          <circle cx="89" cy="120" r="12" fill="#f3ddba"/>
+          <circle cx="231" cy="120" r="12" fill="#f3ddba"/>
+          <ellipse cx="160" cy="140" rx="48" ry="40" fill="#f3ddba"/>
+          <line x1="129" y1="132" x2="147" y2="132" stroke="#4a2511" stroke-width="4.5" stroke-linecap="round"/>
+          <line x1="173" y1="132" x2="191" y2="132" stroke="#4a2511" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M148 151 Q154 159 160 151 Q166 159 172 151" fill="none" stroke="#4a2511" stroke-width="4" stroke-linecap="round"/>
+          <ellipse cx="119" cy="150" rx="9" ry="5.5" fill="#ffb8cc"/>
+          <ellipse cx="201" cy="150" rx="9" ry="5.5" fill="#ffb8cc"/>
+          <path d="M112 92 Q124 80 140 80" stroke="#9e5a36" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.6"/>
           <!-- 積もるカラースプレー用レイヤー -->
           <g id="s3-sprinkles-layer"></g>
           <!-- カラースプレーボトル -->
@@ -1506,8 +1531,8 @@
       }
 
       function updateStep2Liquid(level) {
-        // ハート型 y=206(0%) 〜 y=66(100%)
-        const y = 206 - (level / 100) * 140;
+        // あさるさんの顔型 y=200(0%) 〜 y=64(100%)
+        const y = 200 - (level / 100) * 136;
         s2FillRect.setAttribute("y", y.toFixed(1));
         s2FillTop.setAttribute("cy", y.toFixed(1));
         s2LevelText.textContent = Math.round(level) + "%";
@@ -1653,8 +1678,8 @@
           return;
         }
 
-        // ハートチョコの上に可愛く乗せる
-        addSprinkleSvg(160, 134, 96, 56, 6);
+        // あさるさんチョコの頭の上に可愛く乗せる（顔にはかけない）
+        addSprinkleSvg(160, 94, 92, 26, 6);
 
         const pct = Math.min(100, Math.round((s3Count / 8) * 100));
         s3MeterFill.style.width = pct + "%";
